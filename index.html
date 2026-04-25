@@ -62,13 +62,18 @@
         /* 新增：多行文本截断（超过4行自动省略号） */
         .text-truncate {
             display: -webkit-box;
-            -webkit-line-clamp: 4; /* 你可以修改这个数字来决定显示几行 */
             -webkit-box-orient: vertical;
+    
+            /* 保留这行给现在的浏览器和老版本 */
+            -webkit-line-clamp: 4; 
+            
+            /* 新增这行，消除警告，面向未来 */
+            line-clamp: 4;         
+            
             overflow: hidden;
             text-overflow: ellipsis;
-            margin-bottom: 20px;
-            flex-grow: 1; /* 占据剩余空间 */
-        }
+            /* ... 其他代码 ... */
+            }
 
         /* 新增：博客底部的时间样式 */
         .blog-time {
