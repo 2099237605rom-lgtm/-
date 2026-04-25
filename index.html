@@ -45,15 +45,13 @@
             }
         /* 修改原有的 blog-item，使用 flex 布局把时间推到底部 */
         .blog-item { 
-            background: #ffffff; 
-            padding: 30px; 
-            border: 1px solid var(--border-color); 
-            position: relative; 
-            cursor: pointer; /* 增加鼠标手型 */
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
+            /* ... 现有的其他样式保持不变 ... */
+                
+            /* 新增以下三行，彻底解决溢出 */
+            word-wrap: break-word;       /* 老版本浏览器的写法 */
+            overflow-wrap: break-word;   /* 现代标准写法，允许在长单词内换行 */
+             word-break: break-all;       /* 终极杀手锏：不管三七二十一，碰到边界直接切断换行 */
+            }
         .blog-item:hover { 
             transform: translateY(-5px); /* 悬浮时微微上浮 */
             box-shadow: 0 10px 20px rgba(0,0,0,0.05);
