@@ -11,6 +11,8 @@
         :root { --paper-bg: #f5f4f0; --ink-black: #111111; --muted-gray: #777777; --border-color: rgba(0,0,0,0.08); --accent-red: #a33b3b; }
         body { background-color: var(--paper-bg); color: var(--ink-black); font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
         .serif-text { font-family: "Playfair Display", "Georgia", serif; }
+        
+        /* Layout */
         .magazine-layout { display: flex; min-height: 100vh; padding: 40px; box-sizing: border-box; max-width: 1600px; margin: 0 auto; }
         .left-sidebar { width: 100px; flex-shrink: 0; position: sticky; top: 40px; height: calc(100vh - 80px); border-right: 1px solid var(--border-color); }
         .vertical-title { font-size: 80px; font-weight: 400; margin: 0; letter-spacing: -2px; writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ink-black); }
@@ -18,6 +20,8 @@
         .chapter-content { display: none; }
         .chapter-content.active { display: block; }
         .section-header { font-size: 11px; letter-spacing: 4px; color: var(--muted-gray); margin-bottom: 60px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; text-transform: uppercase; }
+        
+        /* Right Sidebar & Nav */
         .right-sidebar { width: 120px; flex-shrink: 0; position: sticky; top: 40px; height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; border-left: 1px solid var(--border-color); }
         .add-btn { background: none; border: 1px solid var(--ink-black); padding: 12px; width: 100%; text-align: center; font-size: 11px; letter-spacing: 2px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 60px; }
         .add-btn:hover { background: var(--ink-black); color: var(--paper-bg); }
@@ -27,180 +31,79 @@
         
         #loading-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--paper-bg); z-index: 100; display: flex; justify-content: center; align-items: center; font-family: monospace; font-size: 12px; color: var(--muted-gray); letter-spacing: 2px; }
         
+        /* Delete Button */
+        .delete-btn { position: absolute; top: 10px; right: 10px; font-size: 10px; letter-spacing: 1px; color: var(--accent-red); background: none; border: 1px solid var(--accent-red); padding: 4px 8px; cursor: pointer; opacity: 0; transition: opacity 0.3s ease; z-index: 10; }
+        .article-item:hover .delete-btn, .blog-item:hover .delete-btn, .photo-card:hover .delete-btn { opacity: 1; }
+
+        /* Content List Styles */
         .article-list { display: flex; flex-direction: column; gap: 40px; }
         .article-item { cursor: pointer; border-bottom: 1px solid var(--border-color); padding-bottom: 30px; transition: transform 0.4s ease; display: block; position: relative; }
         .article-item:hover { transform: translateX(10px); }
         .article-meta { font-size: 11px; color: var(--muted-gray); margin-bottom: 15px; font-family: monospace; display: flex; align-items: center; }
         .article-title { font-size: 32px; margin: 0; line-height: 1.2; color: var(--ink-black); }
         
-        /* 找到并修改这一段 */
-        .blog-grid { 
-            display: grid; 
-            grid-template-columns: 1fr; /* 这里从 1fr 1fr 改为 1fr，即单列显示 */
-            gap: 40px; 
-        }
-        #blogs {
-            max-width: 800px; /* 限制博客区域宽度，阅读感更像杂志 */
-            margin: 0 auto;   /* 居中显示 */
-            }
-        /* 修改原有的 blog-item，使用 flex 布局把时间推到底部 */
-        .blog-item { 
-            /* ... 现有的其他样式保持不变 ... */
-                
-            /* 新增以下三行，彻底解决溢出 */
-            word-wrap: break-word;       /* 老版本浏览器的写法 */
-            overflow-wrap: break-word;   /* 现代标准写法，允许在长单词内换行 */
-             word-break: break-all;       /* 终极杀手锏：不管三七二十一，碰到边界直接切断换行 */
-            }
-        .blog-item:hover { 
-            transform: translateY(-5px); /* 悬浮时微微上浮 */
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        }
-
-        /* 新增：多行文本截断（超过4行自动省略号） */
-        .text-truncate {
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-    
-            /* 保留这行给现在的浏览器和老版本 */
-            -webkit-line-clamp: 4; 
-            
-            /* 新增这行，消除警告，面向未来 */
-            line-clamp: 4;         
-            
-            overflow: hidden;
-            text-overflow: ellipsis;
-            /* ... 其他代码 ... */
-            }
-
-        /* 新增：博客底部的时间样式 */
-        .blog-time {
-            font-size: 11px;
-            color: var(--muted-gray);
-            font-family: monospace;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 15px;
-            margin-top: auto; /* 核心：始终把时间贴在卡片最底部 */
-            display: flex;
-            justify-content: space-between;
-        }
-        .art-grid { 
-            column-count: 2; /* 分成两列 */
-            column-gap: 40px; 
-            display: block;  /* 覆盖掉原来的 grid */
-        }
-
-        .photo-card { 
-            break-inside: avoid; /* 防止图片被分割到两列 */
-            margin-bottom: 40px; 
-        }
-        /* 将 index.html 中的这段代码改为： */
-        .photo-card img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: contain; /* 核心修改：确保图片完整显示在容器内 */
-            background-color: rgba(0,0,0,0.03); /* 可选：给容器加个极浅的底色，方便看清边界 */
-            transition: transform 1.2s ease; 
-        }
-        /* 找到这些行并修改 */
-        .photo-card:nth-child(1) { grid-column: span 12; height: auto; } /* 移除 aspect-ratio */
-        .photo-card:nth-child(2) { grid-column: 2 / span 5; height: auto; }
-        .photo-card:nth-child(3) { grid-column: 8 / span 4; height: auto; }
-
-        /* 为了防止图片太小，可以给 card 加一个最小高度 */
-        .photo-card { 
-            position: relative; 
-            cursor: pointer; 
-            overflow: hidden; 
-            min-height: 200px; /* 保证即便图片没加载也有点击区域 */
-        }
+        .blog-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .blog-item { position: relative; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease; background-color: var(--paper-bg); padding: 20px 0; border-bottom: 1px solid var(--border-color); word-wrap: break-word; overflow-wrap: break-word; }
+        .blog-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.02); }
+        .text-truncate { position: relative; max-height: 6em; overflow: hidden; line-height: 1.6; }
+        .blog-time { font-size: 11px; color: var(--muted-gray); font-family: monospace; border-top: 1px dashed var(--border-color); padding-top: 15px; margin-top: 20px; display: flex; justify-content: space-between; }
         
-        /* 删除按钮样式 */
-        .delete-btn { position: absolute; top: 10px; right: 10px; font-size: 10px; letter-spacing: 1px; color: var(--accent-red); background: none; border: 1px solid var(--accent-red); padding: 4px 8px; cursor: pointer; opacity: 0; transition: opacity 0.3s ease; z-index: 10; }
-        .article-item:hover .delete-btn, .blog-item:hover .delete-btn, .photo-card:hover .delete-btn { opacity: 1; }
-        
+        .art-grid { column-count: 2; column-gap: 40px; display: block; }
+        .photo-card { break-inside: avoid; margin-bottom: 40px; position: relative; cursor: pointer; overflow: hidden; min-height: 200px; }
+        .photo-card img, .photo-card video { width: 100%; height: auto; max-height: 800px; object-fit: contain; background-color: rgba(0,0,0,0.03); transition: transform 1.2s ease; display: block; }
+        .video-card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; pointer-events: none; }
+        .play-indicator { background: rgba(17, 17, 17, 0.7); color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 10px; letter-spacing: 2px; opacity: 0; transition: opacity 0.3s; }
+        .photo-card:hover .play-indicator { opacity: 1; }
+
+        /* Upload Modal */
         .upload-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(245, 244, 240, 0.98); z-index: 3000; display: flex; flex-direction: column; justify-content: center; align-items: center; visibility: hidden; opacity: 0; }
         .modal-inner { width: 100%; max-width: 500px; text-align: center; }
         .form-group { display: none; text-align: left; margin-bottom: 20px; }
         .form-group.active { display: block; }
-        select, input, textarea { width: 100%; box-sizing: border-box; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border-color); font-family: inherit;}
-        textarea { min-height: 150px; resize: vertical; }
-        .confirm-btn { background: var(--ink-black); color: var(--paper-bg); border: none; padding: 15px 40px; cursor: pointer; width: 100%; }
+        select, input, textarea { width: 100%; box-sizing: border-box; padding: 15px; margin-bottom: 15px; border: 1px solid var(--border-color); font-family: inherit; background: #fff; }
+        textarea { min-height: 120px; resize: vertical; }
+        .confirm-btn { background: var(--ink-black); color: var(--paper-bg); border: none; padding: 15px 40px; cursor: pointer; width: 100%; font-size: 11px; letter-spacing: 2px; }
         
-        .photo-lightbox { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(245, 244, 240, 0.95); z-index: 2000; display: flex; justify-content: center; align-items: center; visibility: hidden; opacity: 0; }
-        .card-flipper { width: 85vw; max-width: 1000px; height: 80vh; transform-style: preserve-3d; transition: transform 1.2s; position: relative;}
+        /* Lightboxes & Players */
+        .photo-lightbox, .video-player, .article-reader, .custom-confirm { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2000; display: flex; justify-content: center; align-items: center; visibility: hidden; opacity: 0; }
+        .photo-lightbox { background: rgba(245, 244, 240, 0.95); }
+        .video-player { background: rgba(10, 10, 10, 0.95); z-index: 4500; }
+        .article-reader { background: var(--paper-bg); z-index: 4000; display: block; overflow-y: auto; padding: 80px 20px; }
+        
+        /* Flipper logic */
+        .card-flipper { transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; }
         .card-flipper.is-flipped { transform: rotateY(180deg); }
-        .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        /* 修改原有的 .card-back 样式 */
-        .card-back { 
-            transform: rotateY(180deg); 
-            background: transparent; /* 移除原来的白色背景 */
-            color: var(--paper-bg); /* 把背面的文字变成浅色，方便在模糊背景上阅读 */
-            overflow: hidden; /* 把模糊限制在卡片内部，防止边缘溢出 */
-        }
+        .card-face { backface-visibility: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.12); background: #fff; }
+        .card-front img { display: block; max-width: 85vw; max-height: 70vh; }
+        .card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; box-sizing: border-box; text-align: center; color: #fff; }
+        .card-back::before { content: ''; position: absolute; top: -30px; left: -30px; right: -30px; bottom: -30px; background-image: var(--blur-bg); background-size: cover; background-position: center; filter: blur(20px) brightness(0.4); z-index: -1; }
 
-        /* 【新增】使用伪元素创建高斯模糊背景层 */
-        .card-back::before {
-            content: '';
-            position: absolute;
-            /* 重点：向外扩展 30px，防止高斯模糊在图片边缘产生难看的透明/白边 */
-            top: -30px; left: -30px; right: -30px; bottom: -30px; 
-            background-image: var(--blur-bg); /* 这个变量等下由 JS 动态提供 */
-            background-size: cover;
-            background-position: center;
-            /* 核心魔法：高斯模糊 20px，同时调暗亮度(brightness)让白色文字更清晰 */
-            filter: blur(20px) brightness(0.4); 
-            z-index: -1; /* 垫在最下面，不遮挡文字和按钮 */
-        }
-
-        /* 【新增】确保背面的按钮在暗色模糊背景上也能看清 */
-        .card-back button#flipToFront {
-            color: var(--paper-bg);
-            border-color: var(--paper-bg);
-        }
-        .card-back p#lbCloseBtn {
-            color: rgba(245, 244, 240, 0.7); /* 半透明的浅色 */
-        }
-                /* 在 <style> 中修改灯箱图片的样式 */
-        .card-front img { 
-            width: 100%; 
-            height: auto;           /* 允许高度自适应 */
-            max-height: 75vh;       /* 防止图片太高超出屏幕 */
-            object-fit: contain;    /* 确保大图也不被裁剪 */
-        }
-
-        /* 新增：文章阅读器样式 */
-        .article-reader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--paper-bg); z-index: 4000; visibility: hidden; opacity: 0; overflow-y: auto; padding: 80px 20px; box-sizing: border-box; }
-        .reader-inner { max-width: 700px; margin: 0 auto; position: relative; }
-        .reader-back { display: inline-block; margin-bottom: 60px; font-size: 11px; letter-spacing: 2px; color: var(--muted-gray); cursor: pointer; transition: color 0.3s; }
-        .reader-back:hover { color: var(--ink-black); }
-        #readerTitle { font-size: 48px; margin-bottom: 20px; line-height: 1.1; color: var(--ink-black); }
-        #readerMeta { font-size: 12px; font-family: monospace; color: var(--muted-gray); margin-bottom: 60px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
-        #readerContent { font-size: 16px; line-height: 1.8; color: #333; }
-        #readerContent p { 
-        margin-bottom: 1.5em; 
-        max-width: 45em; /* 限制宽度，大约等于 45 个中文字符 */
-        word-wrap: break-word; /* 确保长单词或连续英文字母也能自动换行 */
-        line-break: strict; 
-}
+        /* Interactive Components */
+        .toast-message { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink-black); color: var(--paper-bg); padding: 12px 24px; font-size: 12px; z-index: 6000; opacity: 0; visibility: hidden; transition: all 0.4s; }
+        .toast-message.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
 
     <div class="magazine-layout">
         <aside class="left-sidebar"><h1 class="vertical-title serif-text">Plane.</h1></aside>
+        
         <main class="content-area">
             <div id="loading-overlay">SYNCING WITH CLOUD...</div>
+            
             <section id="articles" class="chapter-content"><div class="section-header">01 — Selected Articles</div><div class="article-list" id="render-articles"></div></section>
             <section id="photos" class="chapter-content active"><div class="section-header">02 — Visual Archive</div><div class="art-grid" id="render-photos"></div></section>
             <section id="blogs" class="chapter-content"><div class="section-header">03 — Daily Journal</div><div class="blog-grid" id="render-blogs"></div></section>
+            <section id="videos" class="chapter-content"><div class="section-header">04 — Motion Picture</div><div class="art-grid" id="render-videos"></div></section>
         </main>
+
         <aside class="right-sidebar">
             <button class="add-btn" id="openModalBtn">+ 添加</button>
             <nav class="nav-menu">
                 <a class="nav-link" data-target="articles">文章</a>
                 <a class="nav-link active" data-target="photos">照片</a>
                 <a class="nav-link" data-target="blogs">博客</a>
+                <a class="nav-link" data-target="videos">视频</a>
             </nav>
         </aside>
     </div>
@@ -210,25 +113,36 @@
             <h2 class="serif-text" style="font-size: 32px; font-weight: normal; margin-bottom: 40px;">Publish Content</h2>
             <select id="contentType">
                 <option value="photo">上传照片 (Local Photo)</option>
+                <option value="video">上传视频 (Video File)</option>
                 <option value="blog">记录博客 (Blog)</option>
                 <option value="article">撰写文章 (Article)</option>
             </select>
             
             <div id="form-photo" class="form-group active">
                 <input type="text" id="photoTitle" placeholder="照片标题">
-                <input type="file" id="photoFile" accept="image/*" style="border: none; padding-left: 0;">
+                <input type="file" id="photoFile" accept="image/*">
                 <textarea id="photoMemory" placeholder="照片回忆..."></textarea>
+            </div>
+
+            <div id="form-video" class="form-group">
+                <input type="text" id="videoTitle" placeholder="视频标题">
+                <div style="border: 1px solid var(--border-color); padding: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.02);">
+                    <div style="font-size: 10px; color: var(--muted-gray); margin-bottom: 10px; letter-spacing: 2px;">SOURCE / 来源</div>
+                    <input type="file" id="videoFile" accept="video/mp4,video/webm" style="border:none; padding:0; margin-bottom:10px;">
+                    <input type="url" id="videoUrlInput" placeholder="或输入网络视频直链 (https://...)" style="margin-bottom:0;">
+                </div>
+                <textarea id="videoMemory" placeholder="视频描述/回忆..."></textarea>
             </div>
 
             <div id="form-blog" class="form-group">
                 <input type="text" id="blogTitle" placeholder="随笔标题">
-                <textarea id="blogContent" placeholder="内容..."></textarea>
+                <textarea id="blogContent" placeholder="写点什么..."></textarea>
             </div>
 
             <div id="form-article" class="form-group">
                 <input type="text" id="articleTitle" placeholder="文章标题">
                 <input type="text" id="articleReadTime" placeholder="阅读时间 (如 5 min read)">
-                <textarea id="articleContentInput" placeholder="在此输入文章正文..."></textarea>
+                <textarea id="articleContentInput" placeholder="文章正文内容..."></textarea>
             </div>
             
             <button class="confirm-btn" id="confirmUploadBtn">确认发布 / PUBLISH</button>
@@ -239,33 +153,69 @@
     <div class="photo-lightbox" id="photoLightbox">
         <div class="card-flipper" id="cardFlipper">
             <div class="card-face card-front">
-                <img id="lbFrontImg" src="">
-                <div style="padding:20px; display:flex; justify-content:space-between; align-items:center;">
-                    <span id="lbFrontTitle"></span>
-                    <button id="flipToBack" style="background:none; border:1px solid #000; padding:5px 10px; cursor:pointer; font-size: 11px;">FLIP ⤾</button>
-                </div>
+                <img id="lbFrontImg" src=""><div style="padding:20px; display:flex; justify-content:space-between; align-items:center;"><span id="lbFrontTitle"></span><button id="flipToBack" style="background:none; border:1px solid #000; padding:5px 10px; cursor:pointer; font-size: 11px;">FLIP ⤾</button></div>
             </div>
-            <div class="card-face card-back" style="display:flex; flex-direction:column; justify-content:center; align-items:center; padding:40px; text-align:center;">
+            <div class="card-face card-back">
                 <p id="lbMemoryText" class="serif-text" style="font-size:24px; line-height: 1.6;"></p>
-                <button id="flipToFront" style="margin-top:20px; background:none; border:1px solid #000; padding:5px 10px; cursor:pointer; font-size: 11px;">⤿ BACK</button>
-                <p id="lbCloseBtn" style="margin-top:40px; cursor:pointer; font-size:12px; color: var(--muted-gray);">CLOSE</p>
+                <button id="flipToFront" style="margin-top:20px; background:none; border:1px solid #fff; color:#fff; padding:5px 10px; cursor:pointer; font-size: 11px;">⤿ BACK</button>
+                <p id="lbCloseBtn" style="margin-top:40px; cursor:pointer; font-size:12px; color: rgba(255,255,255,0.6);">CLOSE</p>
             </div>
+        </div>
+    </div>
+
+    <div class="video-player" id="videoPlayerModal">
+        <div style="width: 85vw; max-width: 1200px; display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;"><div style="color: #888; cursor: pointer; font-size: 11px; letter-spacing: 2px;" onclick="closeVideo()">← CLOSE / 返回</div></div>
+            <video id="mainPlayer" controls style="width:100%; max-height:75vh; background:#000;"></video>
+            <div style="margin-top:20px; color:#fff;"><h2 id="vpTitle" class="serif-text" style="margin:0 0 10px 0;"></h2><p id="vpDesc" style="color:#aaa; font-size:14px;"></p></div>
         </div>
     </div>
 
     <div class="article-reader" id="articleReader">
-        <div class="reader-inner">
-            <div class="reader-back" onclick="closeArticle()">← BACK TO INDEX</div>
-            <h1 id="readerTitle" class="serif-text"></h1>
-            <div id="readerMeta"></div>
-            <div id="readerContent"></div>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div style="margin-bottom:60px; font-size:11px; letter-spacing:2px; color:var(--muted-gray); cursor:pointer;" onclick="closeReader()">← BACK TO INDEX</div>
+            <h1 id="readerTitle" class="serif-text" style="font-size:48px;"></h1>
+            <div id="readerMeta" style="font-size:12px; font-family:monospace; color:var(--muted-gray); margin-bottom:60px; padding-bottom:20px; border-bottom:1px solid var(--border-color);"></div>
+            <div id="readerContent" style="font-size:16px; line-height:1.8;"></div>
+        </div>
+    </div>
+
+    <div class="custom-confirm" id="customConfirmDialog" style="background: rgba(245,244,240,0.9);">
+        <div style="background:var(--paper-bg); padding:40px; border:1px solid var(--border-color); text-align:center; max-width:400px;">
+            <p class="serif-text" id="confirmMessage" style="font-size: 20px; margin-bottom: 30px;"></p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="confirmNo" style="background:none; border:1px solid #111; padding:10px 20px; cursor:pointer; font-size:11px;">CANCEL</button>
+                <button id="confirmYes" style="background:var(--accent-red); border:none; color:#fff; padding:10px 20px; cursor:pointer; font-size:11px;">DELETE</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // ================= 阶段 1：本地 UI 交互逻辑 =================
-        
-        // 1. 选项卡切换
+        const lockScroll = () => document.body.style.overflow = 'hidden';
+        const unlockScroll = () => document.body.style.overflow = '';
+
+        window.showToast = (message, isError = false) => {
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.innerText = message;
+            if (isError) toast.style.backgroundColor = 'var(--accent-red)';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 3000);
+        };
+
+        window.customConfirm = (message) => {
+            return new Promise((resolve) => {
+                const dialog = document.getElementById('customConfirmDialog');
+                document.getElementById('confirmMessage').innerText = message;
+                dialog.style.visibility = 'visible'; anime({targets: dialog, opacity: 1, duration: 300});
+                document.getElementById('confirmYes').onclick = () => { close(); resolve(true); };
+                document.getElementById('confirmNo').onclick = () => { close(); resolve(false); };
+                function close() { anime({targets: dialog, opacity: 0, duration: 300, complete: () => dialog.style.visibility = 'hidden'}); }
+            });
+        };
+
+        // Tab Switching Logic
         document.querySelectorAll('.nav-link').forEach(link => {
             link.onclick = () => {
                 document.querySelectorAll('.chapter-content').forEach(c => c.classList.remove('active'));
@@ -275,226 +225,138 @@
             };
         });
 
-        // 2. 弹窗 UI
+        // Modal Logic
         const modal = document.getElementById('uploadModal');
-        document.getElementById('openModalBtn').onclick = () => { 
-            modal.style.visibility = 'visible'; 
-            anime({targets: modal, opacity: 1, duration: 300}); 
-        };
+        document.getElementById('openModalBtn').onclick = () => { lockScroll(); modal.style.visibility = 'visible'; anime({targets: modal, opacity: 1, duration: 300}); };
         document.getElementById('modalClose').onclick = closeModal;
-        function closeModal() { 
-            anime({targets: modal, opacity: 0, duration: 300, complete: () => modal.style.visibility='hidden'}); 
-        }
+        function closeModal() { unlockScroll(); anime({targets: modal, opacity: 0, duration: 300, complete: () => modal.style.visibility='hidden'}); }
 
-        // 3. 表单切换
         document.getElementById('contentType').onchange = (e) => {
             document.querySelectorAll('.form-group').forEach(g => g.classList.remove('active'));
             document.getElementById(`form-${e.target.value}`).classList.add('active');
         };
 
-        // 4. 照片翻转
-        
-        const lb = document.getElementById('photoLightbox');
-        window.openLightbox = function(id) {
+        // Lightbox & Reader functions
+        window.openLightbox = (id) => {
             const p = siteData.photos.find(x => x.id === id);
             if(p) {
                 document.getElementById('lbFrontImg').src = p.url;
                 document.getElementById('lbFrontTitle').innerText = p.title;
                 document.getElementById('lbMemoryText').innerText = p.memory;
                 document.querySelector('.card-back').style.setProperty('--blur-bg', `url(${p.url})`);
-                lb.style.visibility = 'visible'; 
-                anime({targets: lb, opacity: 1});
+                const lb = document.getElementById('photoLightbox');
+                lb.style.visibility = 'visible'; lockScroll(); anime({targets: lb, opacity: 1});
             }
-        }
-        function closeLightbox() { 
-            anime({targets: lb, opacity: 0, complete: () => lb.style.visibility='hidden'}); 
+        };
+        document.getElementById('lbCloseBtn').onclick = () => {
+            const lb = document.getElementById('photoLightbox');
+            unlockScroll(); anime({targets: lb, opacity: 0, complete: () => lb.style.visibility='hidden'});
             document.getElementById('cardFlipper').classList.remove('is-flipped');
-        }
-        document.getElementById('lbCloseBtn').onclick = closeLightbox;
+        };
         document.getElementById('flipToBack').onclick = () => document.getElementById('cardFlipper').classList.add('is-flipped');
         document.getElementById('flipToFront').onclick = () => document.getElementById('cardFlipper').classList.remove('is-flipped');
 
-        // 5. 新增：文章阅读器逻辑
-        const reader = document.getElementById('articleReader');
-        window.openArticle = function(id) {
-            const article = siteData.articles.find(a => a.id === id);
-            if(article) {
-                document.getElementById('readerTitle').innerText = article.title;
-                document.getElementById('readerMeta').innerText = `${article.date || ''} · ${article.readTime || 'Reading Time'}`;
-                // 处理换行符，将普通的换行转为段落或 <br> 标签
-                const formattedContent = article.content.split('\n').map(p => `<p>${p}</p>`).join('');
-                document.getElementById('readerContent').innerHTML = formattedContent;
-                
-                reader.style.visibility = 'visible';
-                anime({targets: reader, opacity: 1, duration: 400, easing: 'easeOutQuart'});
+        window.openVideo = (id) => {
+            const v = siteData.videos.find(x => x.id === id);
+            if(v) {
+                const vp = document.getElementById('videoPlayerModal');
+                const player = document.getElementById('mainPlayer');
+                player.src = v.url;
+                document.getElementById('vpTitle').innerText = v.title;
+                document.getElementById('vpDesc').innerText = v.description || '';
+                vp.style.visibility = 'visible'; lockScroll(); anime({targets: vp, opacity: 1});
+                player.play();
             }
+        };
+        window.closeVideo = () => {
+            const vp = document.getElementById('videoPlayerModal');
+            document.getElementById('mainPlayer').pause();
+            unlockScroll(); anime({targets: vp, opacity: 0, complete: () => vp.style.visibility='hidden'});
+        };
+
+        window.openArticle = (id) => { populateReader(siteData.articles.find(a => a.id === id), 'article'); };
+        window.openBlog = (id) => { populateReader(siteData.blogs.find(b => b.id === id), 'blog'); };
+        function populateReader(data, type) {
+            if(!data) return;
+            document.getElementById('readerTitle').innerText = data.title;
+            document.getElementById('readerMeta').innerText = type === 'article' ? `${data.date} · ${data.readTime}` : `JOURNAL · ${data.date}`;
+            document.getElementById('readerContent').innerHTML = data.content.split('\n').map(p => `<p>${p}</p>`).join('');
+            const reader = document.getElementById('articleReader');
+            reader.style.visibility = 'visible'; lockScroll(); anime({targets: reader, opacity: 1});
         }
-        window.closeArticle = function() {
-            anime({targets: reader, opacity: 0, duration: 300, easing: 'easeInQuart', complete: () => reader.style.visibility='hidden'});
+        window.closeReader = () => { unlockScroll(); anime({targets: document.getElementById('articleReader'), opacity: 0, complete: () => document.getElementById('articleReader').style.visibility='hidden'}); };
+
+        // Supabase & Rendering
+        let siteData = { photos: [], blogs: [], articles: [], videos: [] };
+        const supabaseUrl = 'https://edgkrynlgyhyldwvahwf.supabase.co/';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkZ2tyeW5sZ3loeWxkd3ZhaHdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Mzg5NjYsImV4cCI6MjA5MjUxNDk2Nn0.VIWCD8OTCMnil6IzlA6a-DdAMDdk14oNKO18w5KVTaA';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        async function fetchCloudData() {
+            try {
+                const [p, b, a, v] = await Promise.all([
+                    supabaseClient.from('photos').select('*').order('id', { ascending: false }),
+                    supabaseClient.from('blogs').select('*').order('id', { ascending: false }),
+                    supabaseClient.from('articles').select('*').order('id', { ascending: false }),
+                    supabaseClient.from('videos').select('*').order('id', { ascending: false })
+                ]);
+                siteData = { photos: p.data || [], blogs: b.data || [], articles: a.data || [], videos: v.data || [] };
+                renderAll();
+            } finally { document.getElementById('loading-overlay').style.display = 'none'; }
         }
-        // 6.新增：打开博客阅读器（完美复用文章阅读器的UI）
-        window.openBlog = function(id) {
-            const blog = siteData.blogs.find(b => b.id === id);
-            if(blog) {
-                // 填充标题和元数据
-                document.getElementById('readerTitle').innerText = blog.title;
-                document.getElementById('readerMeta').innerText = `JOURNAL ENTRY · ${blog.date || ''}`;
-                
-                // 处理换行符，将普通的换行转为段落
-                const formattedContent = blog.content.split('\n').map(p => `<p>${p}</p>`).join('');
-                document.getElementById('readerContent').innerHTML = formattedContent;
-                
-                // 调出阅读器面板
-                const reader = document.getElementById('articleReader');
-                reader.style.visibility = 'visible';
-                anime({targets: reader, opacity: 1, duration: 400, easing: 'easeOutQuart'});
+
+        window.deleteItem = async (table, id, e) => {
+            e.stopPropagation();
+            if(await customConfirm("Confirm permanent deletion?")) {
+                const { error } = await supabaseClient.from(table).delete().eq('id', id);
+                if(!error) { showToast("Deleted."); fetchCloudData(); }
             }
+        };
+
+        function renderAll() {
+            document.getElementById('render-photos').innerHTML = siteData.photos.map(p => `<div class="photo-card" onclick="openLightbox(${p.id})"><img src="${p.url}" loading="lazy"><div style="font-size:10px; margin-top:5px;">${p.title}</div><button class="delete-btn" onclick="deleteItem('photos', ${p.id}, event)">DELETE</button></div>`).join('');
+            document.getElementById('render-videos').innerHTML = siteData.videos.map(v => `<div class="photo-card" onclick="openVideo(${v.id})"><video src="${v.url}#t=0.1" muted></video><div class="video-card-overlay"><div class="play-indicator">PLAY</div></div><div style="font-size:10px; margin-top:5px;">${v.title}</div><button class="delete-btn" onclick="deleteItem('videos', ${v.id}, event)">DELETE</button></div>`).join('');
+            document.getElementById('render-blogs').innerHTML = siteData.blogs.map(b => `<div class="blog-item" onclick="openBlog(${b.id})"><button class="delete-btn" onclick="deleteItem('blogs', ${b.id}, event)">DELETE</button><h3 style="margin:0; font-size:20px;">${b.title}</h3><div class="text-truncate" style="font-size:14px; color:var(--muted-gray); margin-top:10px;">${b.content}</div><div class="blog-time"><span>JOURNAL</span><span>${b.date}</span></div></div>`).join('');
+            document.getElementById('render-articles').innerHTML = siteData.articles.map(a => `<div class="article-item" onclick="openArticle(${a.id})"><button class="delete-btn" onclick="deleteItem('articles', ${a.id}, event)">DELETE</button><div class="article-meta">${a.date} · ${a.readTime}</div><h2 class="article-title">${a.title}</h2><p style="font-size:14px; color:var(--muted-gray); margin-top:15px;">${a.content.substring(0,60)}...</p></div>`).join('');
         }
 
+        document.getElementById('confirmUploadBtn').onclick = async () => {
+            const btn = document.getElementById('confirmUploadBtn');
+            const type = document.getElementById('contentType').value;
+            const dateStr = new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}).toUpperCase();
+            btn.innerText = "PUBLISHING..."; btn.disabled = true;
 
-        // ================= 阶段 2：数据库核心逻辑与渲染 =================
-        
-        let siteData = { photos: [], blogs: [], articles: [] };
-        let supabaseClient;
-        
-        if (typeof window.supabase === 'undefined') {
-            console.error("Supabase CDN failed to load.");
-            document.getElementById('loading-overlay').innerText = "NETWORK ERROR";
-            setTimeout(() => { document.getElementById('loading-overlay').style.display = 'none'; }, 2000);
-        } else {
-            const supabaseUrl = 'https://edgkrynlgyhyldwvahwf.supabase.co/';
-            const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkZ2tyeW5sZ3loeWxkd3ZhaHdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5Mzg5NjYsImV4cCI6MjA5MjUxNDk2Nn0.VIWCD8OTCMnil6IzlA6a-DdAMDdk14oNKO18w5KVTaA';
-            supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+            try {
+                let payload = {};
+                if(type === 'photo' || type === 'video') {
+                    const file = document.getElementById(`${type}File`).files[0];
+                    const urlInput = type === 'video' ? document.getElementById('videoUrlInput').value : '';
+                    let finalUrl = urlInput;
 
-            async function fetchCloudData() {
-                try {
-                    const [p, b, a] = await Promise.all([
-                        supabaseClient.from('photos').select('*').order('id', { ascending: true }),
-                        supabaseClient.from('blogs').select('*').order('id', { ascending: true }),
-                        supabaseClient.from('articles').select('*').order('id', { ascending: true })
-                    ]);
-                    siteData.photos = p.data || [];
-                    siteData.blogs = b.data || [];
-                    siteData.articles = a.data || [];
-                    renderAll();
-                } catch (e) { 
-                    console.error("Fetch Error:", e);
-                    document.getElementById('loading-overlay').innerText = "SYNC FAILED";
-                } finally {
-                    document.getElementById('loading-overlay').style.display = 'none';
-                }
-            }
-
-            // 新增：全局删除功能逻辑
-            window.deleteItem = async function(table, id, event) {
-                event.stopPropagation(); // 阻止点击事件冒泡到卡片本身 (防止点删除时打开图片或文章)
-                if(!confirm("Are you sure you want to delete this? (This action cannot be undone)")) return;
-                
-                try {
-                    // 开启全屏 loading 提示
-                    document.getElementById('loading-overlay').innerText = "DELETING...";
-                    document.getElementById('loading-overlay').style.display = 'flex';
-                    
-                    const { error } = await supabaseClient.from(table).delete().eq('id', id);
-                    if (error) throw error;
-                    
-                    // 重新抓取并渲染数据
-                    await fetchCloudData();
-                } catch (err) {
-                    alert("Delete failed: " + err.message);
-                    document.getElementById('loading-overlay').style.display = 'none';
-                }
-            };
-
-            function renderAll() {
-                // 渲染照片 (新增删除按钮)
-                document.getElementById('render-photos').innerHTML = siteData.photos.map(p => `
-                    <div class="photo-card" onclick="openLightbox(${p.id})">
-                        <img src="${p.url}">
-                        <div style="font-size:10px; margin-top:5px;">${p.title}</div>
-                        <button class="delete-btn" onclick="deleteItem('photos', ${p.id}, event)">DELETE</button>
-                    </div>`).join('');
-                
-                // 渲染博客 (新增点击全屏、文本截断、底部时间)
-                document.getElementById('render-blogs').innerHTML = siteData.blogs.map(b => `
-                    <div class="blog-item" onclick="openBlog(${b.id})">
-                        <button class="delete-btn" onclick="deleteItem('blogs', ${b.id}, event)">DELETE</button>
-                        <h3 style="margin-top:0; font-size:20px;">${b.title}</h3>
-                        <div class="text-truncate" style="font-size:14px; color:var(--muted-gray); line-height:1.6;">${b.content}</div>
-                        <div class="blog-time">
-                            <span>JOURNAL</span>
-                            <span>${b.date || ''}</span>
-                        </div>
-                    </div>`).join('');
-
-                // 渲染文章 (新增 onclick 事件绑定和删除按钮)
-                // 渲染文章 (修改为只显示40个字)
-                document.getElementById('render-articles').innerHTML = siteData.articles.map(a => `
-                    <div class="article-item" onclick="openArticle(${a.id})">
-                        <button class="delete-btn" onclick="deleteItem('articles', ${a.id}, event)">DELETE</button>
-                        <div class="article-meta">${a.date || ''} · ${a.readTime || '1 min read'}</div>
-                        <h2 class="article-title">${a.title}</h2>
-                        <p style="font-size:14px; color:var(--muted-gray); margin-top:15px; line-height:1.6;">
-                            ${a.content.substring(0, 40)}${a.content.length > 40 ? '...' : ''}
-                        </p>
-                    </div>`).join('');
-            }
-
-            // 上传处理逻辑
-            document.getElementById('confirmUploadBtn').addEventListener('click', async () => {
-                const btn = document.getElementById('confirmUploadBtn');
-                const type = document.getElementById('contentType').value;
-                const now = new Date();
-                const dateStr = now.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}).toUpperCase();
-
-                btn.innerText = "PROCESSING..."; btn.disabled = true;
-
-                try {
-                    if(type === 'photo') {
-                        const file = document.getElementById('photoFile').files[0];
-                        if(!file) throw new Error("Please select a file.");
-
-                        const fileName = `${Date.now()}-${Math.floor(Math.random()*1000)}.${file.name.split('.').pop()}`;
-                        const { data: uploadData, error: uploadError } = await supabaseClient.storage.from('gallery').upload(fileName, file);
-                        if(uploadError) throw uploadError;
-
-                        const { data: urlData } = supabaseClient.storage.from('gallery').getPublicUrl(fileName);
-                        await supabaseClient.from('photos').insert([{
-                            title: document.getElementById('photoTitle').value || 'Untitled',
-                            url: urlData.publicUrl,
-                            memory: document.getElementById('photoMemory').value || ''
-                        }]);
-
-                    } else if (type === 'blog') {
-                        await supabaseClient.from('blogs').insert([{
-                            date: dateStr,
-                            title: document.getElementById('blogTitle').value || 'Untitled',
-                            content: document.getElementById('blogContent').value
-                        }]);
-                    } else {
-                        await supabaseClient.from('articles').insert([{
-                            date: dateStr,
-                            readTime: document.getElementById('articleReadTime').value || '1 min read',
-                            title: document.getElementById('articleTitle').value || 'Untitled',
-                            content: document.getElementById('articleContentInput').value
-                        }]);
+                    if(file) {
+                        const fileName = `${type}-${Date.now()}.${file.name.split('.').pop()}`;
+                        const { error: upErr } = await supabaseClient.storage.from('gallery').upload(fileName, file);
+                        if(upErr) throw upErr;
+                        finalUrl = supabaseClient.storage.from('gallery').getPublicUrl(fileName).data.publicUrl;
                     }
-
-                    await fetchCloudData();
-                    closeModal();
+                    if(!finalUrl) throw new Error("No file or URL provided.");
                     
-                    document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
-                    document.getElementById('photoFile').value = '';
-                    
-                } catch (err) {
-                    alert("Upload Error: " + err.message);
-                } finally {
-                    btn.innerText = "确认发布 / PUBLISH"; btn.disabled = false;
+                    payload = type === 'photo' ? { title: document.getElementById('photoTitle').value || 'Untitled', url: finalUrl, memory: document.getElementById('photoMemory').value }
+                                               : { title: document.getElementById('videoTitle').value || 'Untitled', url: finalUrl, description: document.getElementById('videoMemory').value };
+                } else if(type === 'blog') {
+                    payload = { date: dateStr, title: document.getElementById('blogTitle').value || 'Untitled', content: document.getElementById('blogContent').value };
+                } else {
+                    payload = { date: dateStr, readTime: document.getElementById('articleReadTime').value || '1 min', title: document.getElementById('articleTitle').value || 'Untitled', content: document.getElementById('articleContentInput').value };
                 }
-            });
 
-            fetchCloudData();
-        }
+                const { error } = await supabaseClient.from(type + 's').insert([payload]);
+                if(error) throw error;
+                showToast("Published."); fetchCloudData(); closeModal();
+                document.querySelectorAll('input, textarea').forEach(i => i.value = '');
+            } catch (e) { showToast(e.message, true); } finally { btn.innerText = "确认发布 / PUBLISH"; btn.disabled = false; }
+        };
+
+        fetchCloudData();
     </script>
 </body>
 </html>
